@@ -1,0 +1,12 @@
+{
+  "start_date": "2026-12-14",
+  "weekly_goal": 5,
+  "members": ["Junyeong", "Junsoo", "Jihwan"],
+  "platforms": {
+    "BOJ": "백준",
+    "PGS": "프로그래머스",
+    "LTC": "LeetCode",
+    "SWEA": "SW Expert Academy"
+  },
+  "compile_skip_platforms": ["LTC"]
+}
