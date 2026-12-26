@@ -7,61 +7,25 @@ int gcd(int a, int b) {
     return gcd(b, a%b);
 }
 
+int check(vector<int> v, int g, int ans) {
+    for(auto e : v) {
+        if(e%g == 0) return ans;
+    }
+    return max(ans, g);
+}
+
 int solution(vector<int> arrayA, vector<int> arrayB) {
     int answer = 0;
-    
-    int ma = arrayA[0];
-    int mb = arrayB[0];
-    vector<int> a, b;
-    
+    int gcdA = arrayA[0];
+    int gcdB = arrayB[0];
     
     for(int i = 1; i < arrayA.size(); i++) {
-        ma = gcd(ma, arrayA[i]);
-        mb = gcd(mb, arrayB[i]);
-    }
-    for(int i = ma; i >= 1; i--) {
-        if(ma % i == 0) a.push_back(i);
-    }
-    for(int i = mb; i >= 1; i--) {
-        if(mb % i == 0) b.push_back(i);
+        gcdA = gcd(gcdA, arrayA[i]);
+        gcdB = gcd(gcdB, arrayB[i]);
     }
     
-    for(auto e : a) {
-        cout << e << ' ';
-    }
-    cout << '\n';
-    for(auto e : b) {
-        cout << e << ' ';
-    }
-    cout << '\n';
-    
-    for(int i = 0; i < a.size(); i++) {
-        bool divisable = false;
-        for(int j = 0; j < arrayB.size(); j++) {
-            if(arrayB[j]%a[i] == 0) {
-                divisable = true;
-                break;
-            }
-        }
-        if(!divisable) {
-            answer = a[i];
-            break;
-        }
-    }
-    for(int i = 0; i < b.size(); i++) {
-        bool divisable = false;
-        for(int j = 0; j < arrayA.size(); j++) {
-            if(arrayA[j]%b[i] == 0) {
-                divisable = true;
-                break;
-            }
-        }
-        if(!divisable) {
-            answer = max(answer, b[i]);
-            break;
-        }
-    }
-    
+    answer = check(arrayA, gcdB, answer);
+    answer = check(arrayB, gcdA, answer);
     
     return answer;
 }
