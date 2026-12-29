@@ -1,15 +1,17 @@
 # https://www.acmicpc.net/problem/19539
 
-from collections import deque
-
 # N 나무의 개수
 # M 갊자가 원하는 나무의 높이
 N = int(input())
-M = deque(map(int, input().split()))
+M = list(map(int, input().split()))
 
 # 작은 나무는 1씩 가장 큰 나무는 2씩 빼서 찾기
 def solve(N, M):
-    M = deque(sorted(M))
+    # 물을 한 번 줄 때마다 높이의 합이 3씩 늘어난다
+    if sum(M) % 3 != 0:
+        return "NO"
+
+    M = sorted(M)
 
     front = 0
     end = N - 1
