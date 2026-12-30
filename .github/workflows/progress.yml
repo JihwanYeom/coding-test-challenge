@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # 매주 수요일 00:10 KST (= 화요일 15:10 UTC): 지난주 결과를 확정
-    - cron: "10 15 * * 2"
+    # 매주 목요일 00:10 KST (= 수요일 15:10 UTC): 지난주 결과를 확정
+    - cron: "10 15 * * 3"
   workflow_dispatch:
 
 permissions:
